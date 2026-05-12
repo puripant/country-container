@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Container Simulation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111827;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #eee;
+    overflow: hidden;
+    gap: 10px;
+  }
+  h1 {
+    font-size: 1.05rem;
+    opacity: 0.72;
+    letter-spacing: 1px;
+    margin: 0;
+  }
+  #canvas-container {
+    position: relative;
+    cursor: grab;
+  }
+  #canvas-container:active { cursor: grabbing; }
+  canvas {
+    display: block;
+    border-radius: 8px;
+  }
+  .controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    padding: 8px 14px;
+    border-radius: 20px;
+  }
+  label { font-size: 0.85rem; opacity: 0.85; }
+  input[type=range] {
+    width: 120px;
+    accent-color: #4fc3f7;
+  }
+  .val { font-size: 0.85rem; min-width: 36px; color: #4fc3f7; }
+  select {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: #eee;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    outline: none;
+  }
+  select:focus { border-color: #4fc3f7; }
+  button {
+    background: rgba(79,195,247,0.18);
+    border: 1px solid #4fc3f7;
+    color: #4fc3f7;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+  button:hover { background: rgba(79,195,247,0.35); }
+  .hint {
+    font-size: 0.72rem;
+    opacity: 0.40;
+    text-align: center;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+<h1>Thailand Water Container</h1>
+<div id="canvas-container">
+  <canvas id="c"></canvas>
+</div>
+<div class="controls">
+  <div class="control-group">
+    <label>Country</label>
+    <select id="countrySelect">
+      <option value="Thailand" selected>Thailand</option>
+      <option value="Japan">Japan</option>
+      <option value="Italy">Italy</option>
+      <option value="Australia">Australia</option>
+      <option value="USA">USA</option>
+      <option value="France">France</option>
+      <option value="United Kingdom">United Kingdom</option>
+      <option value="India">India</option>
+      <option value="Vietnam">Vietnam</option>
+      <option value="South Korea">South Korea</option>
+      <option value="Brazil">Brazil</option>
+      <option value="Chile">Chile</option>
+      <option value="Norway">Norway</option>
+      <option value="Egypt">Egypt</option>
+      <option value="Saudi Arabia">Saudi Arabia</option>
+      <option value="China">China</option>
+      <option value="Germany">Germany</option>
+      <option value="Mexico">Mexico</option>
+      <option value="Argentina">Argentina</option>
+      <option value="New Zealand">New Zealand</option>
+      <option value="South Africa">South Africa</option>
+    </select>
+  </div>
+  <div class="control-group">
+    <label>Water Level</label>
+    <input type="range" id="levelSlider" min="0" max="100" value="50">
+    <span class="val" id="levelVal">50%</span>
+  </div>
+  <div class="control-group">
+    <label>Rotation</label>
+    <input type="range" id="rotSlider" min="-180" max="180" value="0">
+    <span class="val" id="rotVal">0°</span>
+  </div>
+  <button id="resetBtn">Reset</button>
+</div>
+<div class="hint">Drag to rotate · Scroll to zoom · Sliders to adjust level & angle</div>
+
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="simulation.js"></script>
+</body>
+</html>
